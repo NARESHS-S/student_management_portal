@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="top-bar">
+        <h2>Admin - Manage Results</h2>
+        
+    </div>
+
+    <!-- SEARCH -->
+    <input type="text" id="adminSearch" placeholder="Enter Student Name or Register No">
+
+    <button onclick="searchStudent()">Search Student</button>
+
+    <div id="studentDetails" style="margin-top:15px;"></div>
+
+    <hr style="margin:20px 0;">
+
+    <!-- RESULT ENTRY -->
+    <div id="resultSection" style="display:none;">
+
+    <div class="result-header">
+    <button onclick="goHome()" class="home-btn">Home</button>
+    </div>
+
+    <h3>Semester Subjects</h3>
+
+    <select id="semester">
+        <option value="">Select Semester</option>
+        <script>
+        for(let i=1;i<=8;i++){
+            document.write(`<option value="${i}">Semester ${i}</option>`)
+        }
+        </script>
+    </select>
+
+    <table class="result-table">
+        <thead>
+            <tr>
+                <th>Subject</th>
+                <th>Grade</th>
+            </tr>
+        </thead>
+
+        <tbody id="subjectTable"></tbody>
+    </table>
+
+    <br>
+
+    <button onclick="saveResult()">Save Result</button>
+
+</div>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
